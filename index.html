@@ -8,30 +8,31 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10172a;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:#17233b;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-h1{color:#f5c542;margin:0;font-size:25px}
-button{border:0;border-radius:7px;padding:12px 17px;background:#f5c542;color:#10172a;font-weight:bold;cursor:pointer;margin:5px}
-input{display:block;width:100%;padding:13px;margin:10px 0;border:0;border-radius:7px}
-.panel{max-width:440px;margin:35px auto;background:#1d2942;padding:25px;border-radius:14px}
-main{max-width:1100px;margin:auto;padding:22px}
+body{margin:0;background:#080d19;color:white;font-family:Arial,sans-serif}
+header{padding:20px 5%;background:#111b30;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+h1{color:#f5c542;font-size:23px;margin:0}
+button{border:0;border-radius:7px;padding:12px 17px;background:#f5c542;color:#10172a;font-weight:bold;cursor:pointer}
+input{display:block;width:100%;padding:14px;margin:12px 0;border:0;border-radius:7px}
+.panel{max-width:440px;margin:35px auto;background:#17243c;padding:25px;border-radius:14px}
+main{max-width:1150px;margin:auto;padding:22px}
 .hidden{display:none!important}
-nav{display:flex;flex-wrap:wrap;gap:5px;margin:20px 0}
-nav button{background:#293956;color:white}
+.hero{padding:45px 28px;background:linear-gradient(100deg,#263e68,#10172a);border-radius:16px;margin:22px 0}
+.hero h2{font-size:30px;color:#f5c542}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
+nav button{background:#202e49;color:white;white-space:nowrap}
 nav button.active{background:#f5c542;color:#10172a}
-.hero{background:linear-gradient(120deg,#263d64,#17233b);padding:28px;border-radius:15px;margin:20px 0}
-.hero h2{color:#f5c542}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
-.movie{background:#1d2942;border-radius:12px;overflow:hidden}
-.poster{height:145px;background:linear-gradient(140deg,#455d82,#17233b);display:flex;align-items:center;justify-content:center;font-size:42px}
-.movie p{padding:0 12px;line-height:1.4}
-.small{color:#b9c6dc;font-size:13px}
-#message{line-height:1.5;color:#f5c542}
+h2.section{margin-top:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px}
+.movie{background:#17243c;border-radius:12px;overflow:hidden;transition:.2s}
+.movie:hover{transform:translateY(-4px)}
+.poster{height:175px;display:flex;align-items:center;justify-content:center;font-size:55px;background:linear-gradient(145deg,#435d89,#17243c)}
+.movie p{padding:0 13px 10px}
+.small{font-size:13px;color:#b9c6dc}
+#message{color:#f5c542;line-height:1.5}
 footer{text-align:center;padding:25px;color:#9baac1}
 </style>
 </head>
 <body>
-
 <header>
 <h1>MES RÉCOMPENSES TV</h1>
 <button id="logoutButton" class="hidden" onclick="logout()">Se déconnecter</button>
@@ -40,7 +41,6 @@ footer{text-align:center;padding:25px;color:#9baac1}
 <section id="authPanel" class="panel">
 <h2>Bienvenue sur Mes Récompenses TV</h2>
 <p>Découvrez notre plateforme et retrouvez votre espace personnel.</p>
-
 <div id="signup">
 <h3>Créer un compte</h3>
 <input id="fullname" placeholder="Nom complet">
@@ -48,15 +48,14 @@ footer{text-align:center;padding:25px;color:#9baac1}
 <input id="email" type="email" placeholder="Adresse e-mail">
 <input id="password" type="password" placeholder="Mot de passe (8 caractères minimum)">
 <button onclick="register()">Créer mon compte</button>
-<p>Déjà inscrit ? <a href="#" onclick="showLogin()" style="color:#f5c542">Se connecter</a></p>
+<p>Déjà inscrit ? <a href="#" onclick="showLogin();return false" style="color:#f5c542">Se connecter</a></p>
 </div>
-
 <div id="login" class="hidden">
 <h3>Se connecter</h3>
 <input id="loginEmail" type="email" placeholder="Adresse e-mail">
 <input id="loginPassword" type="password" placeholder="Mot de passe">
 <button onclick="connect()">Se connecter</button>
-<p><a href="#" onclick="showSignup()" style="color:#f5c542">Créer un compte</a></p>
+<p><a href="#" onclick="showSignup();return false" style="color:#f5c542">Créer un compte</a></p>
 </div>
 <p id="message"></p>
 </section>
@@ -64,10 +63,10 @@ footer{text-align:center;padding:25px;color:#9baac1}
 <section id="dashboard" class="hidden">
 <main>
 <div class="hero">
-<h2>Bienvenue dans ton espace personnel !</h2>
-<p>Retrouve tes catégories et découvre notre bibliothèque de contenus.</p>
+<p>BIENVENUE SUR VOTRE PLATEFORME</p>
+<h2>Tout votre divertissement au même endroit.</h2>
+<p>Explorez nos rubriques et découvrez votre prochain programme préféré.</p>
 </div>
-
 <nav>
 <button class="active" onclick="showCategory('Accueil',this)">Accueil</button>
 <button onclick="showCategory('Films',this)">Films</button>
@@ -76,20 +75,19 @@ footer{text-align:center;padding:25px;color:#9baac1}
 <button onclick="showCategory('Favoris',this)">Mes favoris</button>
 <button onclick="showCategory('Profil',this)">Mon profil</button>
 </nav>
-
 <div id="contentArea">
-<h2>Découvrir les contenus</h2>
-<p class="small">Explore les différentes rubriques de la plateforme.</p>
+<h2 class="section">Explorer les catégories</h2>
 <div class="grid">
-<div class="movie"><div class="poster">🎬</div><p><b>Films</b><br><span class="small">Découvrir les films</span></p></div>
-<div class="movie"><div class="poster">📺</div><p><b>Séries</b><br><span class="small">Découvrir les séries</span></p></div>
-<div class="movie"><div class="poster">🌍</div><p><b>Documentaires</b><br><span class="small">Explorer les documentaires</span></p></div>
-<div class="movie"><div class="poster">⭐</div><p><b>Mes favoris</b><br><span class="small">Tes contenus préférés</span></p></div>
+<div class="movie"><div class="poster">🎬</div><p><b>Films</b><br><span class="small">Découvrez nos films</span></p></div>
+<div class="movie"><div class="poster">📺</div><p><b>Séries</b><br><span class="small">Vos séries préférées</span></p></div>
+<div class="movie"><div class="poster">🌍</div><p><b>Documentaires</b><br><span class="small">Explorez le monde</span></p></div>
+<div class="movie"><div class="poster">⭐</div><p><b>Mes favoris</b><br><span class="small">Vos contenus préférés</span></p></div>
 </div>
+<h2 class="section">À découvrir bientôt</h2>
+<p class="small">Notre bibliothèque de contenus sera bientôt enrichie.</p>
 </div>
 </main>
 </section>
-
 <footer>© 2026 Mes Récompenses TV</footer>
 
 <script>
@@ -98,88 +96,59 @@ const SUPABASE_KEY="sb_publishable_wvRd9KKfunJUmCnLDHmZBQ_-ylTLTuu";
 const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 function showLogin(){
-document.getElementById("signup").classList.add("hidden");
-document.getElementById("login").classList.remove("hidden");
-document.getElementById("message").textContent="";
-return false;
+signup.classList.add("hidden");login.classList.remove("hidden");message.textContent="";
 }
 function showSignup(){
-document.getElementById("login").classList.add("hidden");
-document.getElementById("signup").classList.remove("hidden");
-document.getElementById("message").textContent="";
-return false;
+login.classList.add("hidden");signup.classList.remove("hidden");message.textContent="";
 }
-
 async function register(){
 const fullname=document.getElementById("fullname").value.trim();
 const username=document.getElementById("username").value.trim();
 const email=document.getElementById("email").value.trim();
 const password=document.getElementById("password").value;
-const msg=document.getElementById("message");
-if(!fullname||!username||!email||!password){msg.textContent="Veuillez remplir tous les champs.";return;}
-if(password.length<8){msg.textContent="Le mot de passe doit contenir au moins 8 caractères.";return;}
-msg.textContent="Création du compte...";
-const {data,error}=await client.auth.signUp({
-email,password,options:{data:{full_name:fullname,username}}
-});
-if(error){msg.textContent="Erreur : "+error.message;return;}
-if(data.session){openDashboard(data.user);}
-else{msg.textContent="Inscription envoyée. Vérifie ton adresse e-mail pour confirmer ton compte.";}
+if(!fullname||!username||!email||!password){message.textContent="Veuillez remplir tous les champs.";return}
+if(password.length<8){message.textContent="Le mot de passe doit contenir au moins 8 caractères.";return}
+message.textContent="Création du compte...";
+const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:fullname,username}}});
+if(error){message.textContent="Erreur : "+error.message;return}
+if(data.session)openDashboard(data.user);
+else message.textContent="Inscription envoyée. Vérifiez votre adresse e-mail.";
 }
-
 async function connect(){
 const email=document.getElementById("loginEmail").value.trim();
 const password=document.getElementById("loginPassword").value;
-const msg=document.getElementById("message");
-if(!email||!password){msg.textContent="Remplis ton adresse e-mail et ton mot de passe.";return;}
-msg.textContent="Connexion en cours...";
+if(!email||!password){message.textContent="Remplissez les deux champs.";return}
+message.textContent="Connexion en cours...";
 const {data,error}=await client.auth.signInWithPassword({email,password});
-if(error){msg.textContent="Erreur : "+error.message;return;}
+if(error){message.textContent="Erreur : "+error.message;return}
 openDashboard(data.user);
 }
-
 function openDashboard(user){
-document.getElementById("authPanel").classList.add("hidden");
-document.getElementById("dashboard").classList.remove("hidden");
-document.getElementById("logoutButton").classList.remove("hidden");
-document.getElementById("contentArea").innerHTML=
-"<h2>Bonjour "+escapeText(user.user_metadata.full_name||user.email)+" !</h2><p>Bienvenue sur ta plateforme.</p><div class='hero'><h2>Ton espace est prêt</h2><p>Choisis une rubrique pour découvrir la plateforme.</p></div>";
+authPanel.classList.add("hidden");
+dashboard.classList.remove("hidden");
+logoutButton.classList.remove("hidden");
+contentArea.innerHTML="<h2>Bonjour "+escapeText(user.user_metadata.full_name||user.email)+" !</h2><p>Bienvenue dans votre espace personnel.</p><div class='hero'><h2>Votre espace est prêt</h2><p>Choisissez une rubrique pour explorer la plateforme.</p></div>";
 }
-
 function escapeText(value){
-const el=document.createElement("span");
-el.textContent=value;
-return el.innerHTML;
+const el=document.createElement("span");el.textContent=value;return el.innerHTML;
 }
-
 function showCategory(category,button){
 document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
 button.classList.add("active");
-const area=document.getElementById("contentArea");
 if(category==="Profil"){
-const userName=document.querySelector("#contentArea h2")?.textContent||"Mon espace";
-area.innerHTML="<h2>Mon profil</h2><div class='hero'><p>Nom : "+escapeText(userName.replace("Bonjour ","").replace(" !",""))+"</p><p>Ton compte est connecté.</p></div>";
-return;
+contentArea.innerHTML="<h2>Mon profil</h2><div class='hero'><p>Votre compte est connecté.</p></div>";return;
 }
 if(category==="Accueil"){
-area.innerHTML="<h2>Découvrir les contenus</h2><p>Bienvenue dans ton espace personnel.</p><div class='grid'><div class='movie'><div class='poster'>🎬</div><p>Films</p></div><div class='movie'><div class='poster'>📺</div><p>Séries</p></div><div class='movie'><div class='poster'>🌍</div><p>Documentaires</p></div></div>";
-return;
+contentArea.innerHTML="<h2 class='section'>Explorer les catégories</h2><div class='grid'><div class='movie'><div class='poster'>🎬</div><p>Films</p></div><div class='movie'><div class='poster'>📺</div><p>Séries</p></div><div class='movie'><div class='poster'>🌍</div><p>Documentaires</p></div></div>";return;
 }
 const icons={"Films":"🎬","Séries":"📺","Documentaires":"🌍","Favoris":"⭐"};
-area.innerHTML="<h2>"+category+"</h2><div class='hero'><h2>"+icons[category]+"</h2><p>Cette rubrique est prête à accueillir tes contenus.</p><p class='small'>Aucune vidéo n'a encore été ajoutée.</p></div>";
+contentArea.innerHTML="<h2 class='section'>"+category+"</h2><div class='hero'><h2>"+icons[category]+"</h2><p>Cette rubrique accueillera bientôt vos contenus.</p><p class='small'>Aucune vidéo n'a encore été ajoutée.</p></div>";
 }
-
 async function logout(){
 await client.auth.signOut();
-document.getElementById("dashboard").classList.add("hidden");
-document.getElementById("logoutButton").classList.add("hidden");
-document.getElementById("authPanel").classList.remove("hidden");
-showLogin();
+dashboard.classList.add("hidden");logoutButton.classList.add("hidden");authPanel.classList.remove("hidden");showLogin();
 }
-
-client.auth.getSession().then(({data})=>{
-if(data.session)openDashboard(data.session.user);
-});
+client.auth.getSession().then(({data})=>{if(data.session)openDashboard(data.session.user)});
 </script>
 </body>
 </html>
