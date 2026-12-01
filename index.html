@@ -3,26 +3,46 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mes Récompenses TV</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-body{font-family:Arial,sans-serif;background:#10172a;color:white;text-align:center;padding:25px}
-.container{max-width:420px;margin:35px auto;background:#1d2942;padding:25px;border-radius:15px}
-h1{color:#f5c542}
-input{width:90%;padding:13px;margin:8px 0;border:0;border-radius:7px;box-sizing:border-box}
-button{padding:13px 20px;margin:10px 4px;border:0;border-radius:7px;background:#f5c542;color:#10172a;font-weight:bold;cursor:pointer}
-#message{margin-top:15px;line-height:1.5}
-.hidden{display:none}
+*{box-sizing:border-box}
+body{margin:0;background:#10172a;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#17233b;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{color:#f5c542;margin:0;font-size:25px}
+button{border:0;border-radius:7px;padding:12px 17px;background:#f5c542;color:#10172a;font-weight:bold;cursor:pointer;margin:5px}
+input{display:block;width:100%;padding:13px;margin:10px 0;border:0;border-radius:7px}
+.panel{max-width:440px;margin:35px auto;background:#1d2942;padding:25px;border-radius:14px}
+main{max-width:1100px;margin:auto;padding:22px}
+.hidden{display:none!important}
+nav{display:flex;flex-wrap:wrap;gap:5px;margin:20px 0}
+nav button{background:#293956;color:white}
+nav button.active{background:#f5c542;color:#10172a}
+.hero{background:linear-gradient(120deg,#263d64,#17233b);padding:28px;border-radius:15px;margin:20px 0}
+.hero h2{color:#f5c542}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+.movie{background:#1d2942;border-radius:12px;overflow:hidden}
+.poster{height:145px;background:linear-gradient(140deg,#455d82,#17233b);display:flex;align-items:center;justify-content:center;font-size:42px}
+.movie p{padding:0 12px;line-height:1.4}
+.small{color:#b9c6dc;font-size:13px}
+#message{line-height:1.5;color:#f5c542}
+footer{text-align:center;padding:25px;color:#9baac1}
 </style>
 </head>
 <body>
-<div class="container">
-<h1>Bienvenue sur Mes Récompenses TV</h1>
+
+<header>
+<h1>MES RÉCOMPENSES TV</h1>
+<button id="logoutButton" class="hidden" onclick="logout()">Se déconnecter</button>
+</header>
+
+<section id="authPanel" class="panel">
+<h2>Bienvenue sur Mes Récompenses TV</h2>
 <p>Découvrez notre plateforme et retrouvez votre espace personnel.</p>
 
 <div id="signup">
-<h2>Créer un compte</h2>
+<h3>Créer un compte</h3>
 <input id="fullname" placeholder="Nom complet">
 <input id="username" placeholder="Nom d'utilisateur">
 <input id="email" type="email" placeholder="Adresse e-mail">
@@ -32,37 +52,62 @@ button{padding:13px 20px;margin:10px 4px;border:0;border-radius:7px;background:#
 </div>
 
 <div id="login" class="hidden">
-<h2>Se connecter</h2>
+<h3>Se connecter</h3>
 <input id="loginEmail" type="email" placeholder="Adresse e-mail">
 <input id="loginPassword" type="password" placeholder="Mot de passe">
 <button onclick="connect()">Se connecter</button>
 <p><a href="#" onclick="showSignup()" style="color:#f5c542">Créer un compte</a></p>
 </div>
-
-<div id="account" class="hidden">
-<h2>Mon espace personnel</h2>
-<p id="welcome"></p>
-<button onclick="logout()">Se déconnecter</button>
-</div>
-
 <p id="message"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+<main>
+<div class="hero">
+<h2>Bienvenue dans ton espace personnel !</h2>
+<p>Retrouve tes catégories et découvre notre bibliothèque de contenus.</p>
 </div>
+
+<nav>
+<button class="active" onclick="showCategory('Accueil',this)">Accueil</button>
+<button onclick="showCategory('Films',this)">Films</button>
+<button onclick="showCategory('Séries',this)">Séries</button>
+<button onclick="showCategory('Documentaires',this)">Documentaires</button>
+<button onclick="showCategory('Favoris',this)">Mes favoris</button>
+<button onclick="showCategory('Profil',this)">Mon profil</button>
+</nav>
+
+<div id="contentArea">
+<h2>Découvrir les contenus</h2>
+<p class="small">Explore les différentes rubriques de la plateforme.</p>
+<div class="grid">
+<div class="movie"><div class="poster">🎬</div><p><b>Films</b><br><span class="small">Découvrir les films</span></p></div>
+<div class="movie"><div class="poster">📺</div><p><b>Séries</b><br><span class="small">Découvrir les séries</span></p></div>
+<div class="movie"><div class="poster">🌍</div><p><b>Documentaires</b><br><span class="small">Explorer les documentaires</span></p></div>
+<div class="movie"><div class="poster">⭐</div><p><b>Mes favoris</b><br><span class="small">Tes contenus préférés</span></p></div>
+</div>
+</div>
+</main>
+</section>
+
+<footer>© 2026 Mes Récompenses TV</footer>
 
 <script>
-const SUPABASE_URL = "https://kaynfzxjlxtdyhborusc.supabase.co";
-const SUPABASE_KEY = "sb_publishable_wvRd9KKfunJUmCnLDHmZBQ_-ylTLTuu";
-const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL="https://kaynfzxjlxtdyhborusc.supabase.co";
+const SUPABASE_KEY="sb_publishable_wvRd9KKfunJUmCnLDHmZBQ_-ylTLTuu";
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 function showLogin(){
 document.getElementById("signup").classList.add("hidden");
 document.getElementById("login").classList.remove("hidden");
 document.getElementById("message").textContent="";
+return false;
 }
-
 function showSignup(){
 document.getElementById("login").classList.add("hidden");
 document.getElementById("signup").classList.remove("hidden");
 document.getElementById("message").textContent="";
+return false;
 }
 
 async function register(){
@@ -70,62 +115,70 @@ const fullname=document.getElementById("fullname").value.trim();
 const username=document.getElementById("username").value.trim();
 const email=document.getElementById("email").value.trim();
 const password=document.getElementById("password").value;
-const message=document.getElementById("message");
-
-if(!fullname||!username||!email||!password){
-message.textContent="Veuillez remplir tous les champs.";
-return;
-}
-if(password.length<8){
-message.textContent="Le mot de passe doit contenir au moins 8 caractères.";
-return;
-}
-
-message.textContent="Création de votre compte...";
+const msg=document.getElementById("message");
+if(!fullname||!username||!email||!password){msg.textContent="Veuillez remplir tous les champs.";return;}
+if(password.length<8){msg.textContent="Le mot de passe doit contenir au moins 8 caractères.";return;}
+msg.textContent="Création du compte...";
 const {data,error}=await client.auth.signUp({
-email,
-password,
-options:{data:{full_name:fullname,username:username}}
+email,password,options:{data:{full_name:fullname,username}}
 });
-
-if(error){
-message.textContent="Erreur : "+error.message;
-return;
-}
-message.textContent="Inscription envoyée ! Vérifiez votre boîte e-mail pour confirmer votre adresse avant de vous connecter.";
+if(error){msg.textContent="Erreur : "+error.message;return;}
+if(data.session){openDashboard(data.user);}
+else{msg.textContent="Inscription envoyée. Vérifie ton adresse e-mail pour confirmer ton compte.";}
 }
 
 async function connect(){
 const email=document.getElementById("loginEmail").value.trim();
 const password=document.getElementById("loginPassword").value;
-const message=document.getElementById("message");
-message.textContent="Connexion en cours...";
-
+const msg=document.getElementById("message");
+if(!email||!password){msg.textContent="Remplis ton adresse e-mail et ton mot de passe.";return;}
+msg.textContent="Connexion en cours...";
 const {data,error}=await client.auth.signInWithPassword({email,password});
-if(error){
-message.textContent="Erreur : "+error.message;
+if(error){msg.textContent="Erreur : "+error.message;return;}
+openDashboard(data.user);
+}
+
+function openDashboard(user){
+document.getElementById("authPanel").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+document.getElementById("logoutButton").classList.remove("hidden");
+document.getElementById("contentArea").innerHTML=
+"<h2>Bonjour "+escapeText(user.user_metadata.full_name||user.email)+" !</h2><p>Bienvenue sur ta plateforme.</p><div class='hero'><h2>Ton espace est prêt</h2><p>Choisis une rubrique pour découvrir la plateforme.</p></div>";
+}
+
+function escapeText(value){
+const el=document.createElement("span");
+el.textContent=value;
+return el.innerHTML;
+}
+
+function showCategory(category,button){
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+const area=document.getElementById("contentArea");
+if(category==="Profil"){
+const userName=document.querySelector("#contentArea h2")?.textContent||"Mon espace";
+area.innerHTML="<h2>Mon profil</h2><div class='hero'><p>Nom : "+escapeText(userName.replace("Bonjour ","").replace(" !",""))+"</p><p>Ton compte est connecté.</p></div>";
 return;
 }
-showAccount(data.user);
+if(category==="Accueil"){
+area.innerHTML="<h2>Découvrir les contenus</h2><p>Bienvenue dans ton espace personnel.</p><div class='grid'><div class='movie'><div class='poster'>🎬</div><p>Films</p></div><div class='movie'><div class='poster'>📺</div><p>Séries</p></div><div class='movie'><div class='poster'>🌍</div><p>Documentaires</p></div></div>";
+return;
 }
-
-function showAccount(user){
-document.getElementById("signup").classList.add("hidden");
-document.getElementById("login").classList.add("hidden");
-document.getElementById("account").classList.remove("hidden");
-document.getElementById("welcome").textContent="Bienvenue "+(user.user_metadata.full_name||user.email);
-document.getElementById("message").textContent="Vous êtes connecté.";
+const icons={"Films":"🎬","Séries":"📺","Documentaires":"🌍","Favoris":"⭐"};
+area.innerHTML="<h2>"+category+"</h2><div class='hero'><h2>"+icons[category]+"</h2><p>Cette rubrique est prête à accueillir tes contenus.</p><p class='small'>Aucune vidéo n'a encore été ajoutée.</p></div>";
 }
 
 async function logout(){
 await client.auth.signOut();
-document.getElementById("account").classList.add("hidden");
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("logoutButton").classList.add("hidden");
+document.getElementById("authPanel").classList.remove("hidden");
 showLogin();
-document.getElementById("message").textContent="Vous êtes déconnecté.";
 }
 
 client.auth.getSession().then(({data})=>{
-if(data.session) showAccount(data.session.user);
+if(data.session)openDashboard(data.session.user);
 });
 </script>
 </body>
