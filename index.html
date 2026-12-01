@@ -9,30 +9,35 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#080d19;color:white;font-family:Arial,sans-serif}
-header{padding:20px 5%;background:#111b30;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-h1{color:#f5c542;font-size:23px;margin:0}
-button{border:0;border-radius:7px;padding:12px 17px;background:#f5c542;color:#10172a;font-weight:bold;cursor:pointer}
+header{padding:18px 5%;background:#111b30;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+h1{color:#f5c542;font-size:22px;margin:0}
+button{border:0;border-radius:7px;padding:11px 15px;background:#f5c542;color:#10172a;font-weight:bold;cursor:pointer}
 input{display:block;width:100%;padding:14px;margin:12px 0;border:0;border-radius:7px}
 .panel{max-width:440px;margin:35px auto;background:#17243c;padding:25px;border-radius:14px}
-main{max-width:1150px;margin:auto;padding:22px}
+main{max-width:1150px;margin:auto;padding:20px}
 .hidden{display:none!important}
-.hero{padding:45px 28px;background:linear-gradient(100deg,#263e68,#10172a);border-radius:16px;margin:22px 0}
-.hero h2{font-size:30px;color:#f5c542}
+.hero{padding:38px 25px;background:linear-gradient(110deg,#263e68,#10172a);border-radius:16px;margin:20px 0}
+.hero h2{font-size:28px;color:#f5c542}
 nav{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
 nav button{background:#202e49;color:white;white-space:nowrap}
 nav button.active{background:#f5c542;color:#10172a}
-h2.section{margin-top:30px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:16px}
-.movie{background:#17243c;border-radius:12px;overflow:hidden;transition:.2s}
-.movie:hover{transform:translateY(-4px)}
-.poster{height:175px;display:flex;align-items:center;justify-content:center;font-size:55px;background:linear-gradient(145deg,#435d89,#17243c)}
-.movie p{padding:0 13px 10px}
+.section-title{margin:28px 0 15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:17px}
+.movie{background:#17243c;border-radius:12px;overflow:hidden}
+.poster{height:220px;background:#263e68;overflow:hidden}
+.poster img{width:100%;height:100%;object-fit:cover}
+.movie-info{padding:12px}
+.movie-info h3{font-size:16px;margin:0 0 8px}
+.movie-info p{font-size:13px;line-height:1.5;color:#bdc9dc;min-height:55px}
+.favorite{background:#293956;color:white;width:100%;margin-top:5px}
+.favorite.saved{background:#f5c542;color:#10172a}
 .small{font-size:13px;color:#b9c6dc}
 #message{color:#f5c542;line-height:1.5}
 footer{text-align:center;padding:25px;color:#9baac1}
 </style>
 </head>
 <body>
+
 <header>
 <h1>MES RÉCOMPENSES TV</h1>
 <button id="logoutButton" class="hidden" onclick="logout()">Se déconnecter</button>
@@ -41,6 +46,7 @@ footer{text-align:center;padding:25px;color:#9baac1}
 <section id="authPanel" class="panel">
 <h2>Bienvenue sur Mes Récompenses TV</h2>
 <p>Découvrez notre plateforme et retrouvez votre espace personnel.</p>
+
 <div id="signup">
 <h3>Créer un compte</h3>
 <input id="fullname" placeholder="Nom complet">
@@ -50,6 +56,7 @@ footer{text-align:center;padding:25px;color:#9baac1}
 <button onclick="register()">Créer mon compte</button>
 <p>Déjà inscrit ? <a href="#" onclick="showLogin();return false" style="color:#f5c542">Se connecter</a></p>
 </div>
+
 <div id="login" class="hidden">
 <h3>Se connecter</h3>
 <input id="loginEmail" type="email" placeholder="Adresse e-mail">
@@ -65,8 +72,9 @@ footer{text-align:center;padding:25px;color:#9baac1}
 <div class="hero">
 <p>BIENVENUE SUR VOTRE PLATEFORME</p>
 <h2>Tout votre divertissement au même endroit.</h2>
-<p>Explorez nos rubriques et découvrez votre prochain programme préféré.</p>
+<p>Explorez les contenus et trouvez votre prochain programme préféré.</p>
 </div>
+
 <nav>
 <button class="active" onclick="showCategory('Accueil',this)">Accueil</button>
 <button onclick="showCategory('Films',this)">Films</button>
@@ -75,19 +83,11 @@ footer{text-align:center;padding:25px;color:#9baac1}
 <button onclick="showCategory('Favoris',this)">Mes favoris</button>
 <button onclick="showCategory('Profil',this)">Mon profil</button>
 </nav>
-<div id="contentArea">
-<h2 class="section">Explorer les catégories</h2>
-<div class="grid">
-<div class="movie"><div class="poster">🎬</div><p><b>Films</b><br><span class="small">Découvrez nos films</span></p></div>
-<div class="movie"><div class="poster">📺</div><p><b>Séries</b><br><span class="small">Vos séries préférées</span></p></div>
-<div class="movie"><div class="poster">🌍</div><p><b>Documentaires</b><br><span class="small">Explorez le monde</span></p></div>
-<div class="movie"><div class="poster">⭐</div><p><b>Mes favoris</b><br><span class="small">Vos contenus préférés</span></p></div>
-</div>
-<h2 class="section">À découvrir bientôt</h2>
-<p class="small">Notre bibliothèque de contenus sera bientôt enrichie.</p>
-</div>
+
+<div id="contentArea"></div>
 </main>
 </section>
+
 <footer>© 2026 Mes Récompenses TV</footer>
 
 <script>
@@ -95,60 +95,214 @@ const SUPABASE_URL="https://kaynfzxjlxtdyhborusc.supabase.co";
 const SUPABASE_KEY="sb_publishable_wvRd9KKfunJUmCnLDHmZBQ_-ylTLTuu";
 const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
+const contents=[
+{
+id:1,category:"Films",title:"Aventure sans limites",
+description:"Un voyage extraordinaire rempli de découvertes et de suspense.",
+image:"https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=600"
+},
+{
+id:2,category:"Films",title:"Le grand voyage",
+description:"Une histoire inspirante sur le courage et la découverte.",
+image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600"
+},
+{
+id:3,category:"Séries",title:"Mystères du monde",
+description:"Explorez des histoires fascinantes et pleines de surprises.",
+image:"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600"
+},
+{
+id:4,category:"Séries",title:"La grande histoire",
+description:"Une série captivante à découvrir prochainement.",
+image:"https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=600"
+},
+{
+id:5,category:"Documentaires",title:"Notre belle planète",
+description:"Découvrez les merveilles de la nature et de notre planète.",
+image:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600"
+},
+{
+id:6,category:"Documentaires",title:"Au cœur de la nature",
+description:"Partez à la découverte de paysages extraordinaires.",
+image:"https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=600"
+}
+];
+
+let currentUser=null;
+let currentCategory="Accueil";
+
+function getFavorites(){
+try{
+return JSON.parse(localStorage.getItem("mesRecompensesFavoris")||"[]");
+}catch(e){return [];}
+}
+
+function saveFavorites(favorites){
+localStorage.setItem("mesRecompensesFavoris",JSON.stringify(favorites));
+}
+
 function showLogin(){
-signup.classList.add("hidden");login.classList.remove("hidden");message.textContent="";
+document.getElementById("signup").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+document.getElementById("message").textContent="";
 }
+
 function showSignup(){
-login.classList.add("hidden");signup.classList.remove("hidden");message.textContent="";
+document.getElementById("login").classList.add("hidden");
+document.getElementById("signup").classList.remove("hidden");
+document.getElementById("message").textContent="";
 }
+
 async function register(){
 const fullname=document.getElementById("fullname").value.trim();
 const username=document.getElementById("username").value.trim();
 const email=document.getElementById("email").value.trim();
 const password=document.getElementById("password").value;
-if(!fullname||!username||!email||!password){message.textContent="Veuillez remplir tous les champs.";return}
-if(password.length<8){message.textContent="Le mot de passe doit contenir au moins 8 caractères.";return}
-message.textContent="Création du compte...";
-const {data,error}=await client.auth.signUp({email,password,options:{data:{full_name:fullname,username}}});
-if(error){message.textContent="Erreur : "+error.message;return}
-if(data.session)openDashboard(data.user);
-else message.textContent="Inscription envoyée. Vérifiez votre adresse e-mail.";
+const msg=document.getElementById("message");
+
+if(!fullname||!username||!email||!password){
+msg.textContent="Veuillez remplir tous les champs.";
+return;
 }
+if(password.length<8){
+msg.textContent="Le mot de passe doit contenir au moins 8 caractères.";
+return;
+}
+
+msg.textContent="Création du compte...";
+const {data,error}=await client.auth.signUp({
+email,password,options:{data:{full_name:fullname,username}}
+});
+
+if(error){msg.textContent="Erreur : "+error.message;return;}
+if(data.session){openDashboard(data.user);}
+else{msg.textContent="Inscription envoyée. Vérifiez votre adresse e-mail pour confirmer votre compte.";}
+}
+
 async function connect(){
 const email=document.getElementById("loginEmail").value.trim();
 const password=document.getElementById("loginPassword").value;
-if(!email||!password){message.textContent="Remplissez les deux champs.";return}
-message.textContent="Connexion en cours...";
+const msg=document.getElementById("message");
+
+if(!email||!password){
+msg.textContent="Remplissez votre adresse e-mail et votre mot de passe.";
+return;
+}
+
+msg.textContent="Connexion en cours...";
 const {data,error}=await client.auth.signInWithPassword({email,password});
-if(error){message.textContent="Erreur : "+error.message;return}
+
+if(error){msg.textContent="Erreur : "+error.message;return;}
 openDashboard(data.user);
 }
+
 function openDashboard(user){
-authPanel.classList.add("hidden");
-dashboard.classList.remove("hidden");
-logoutButton.classList.remove("hidden");
-contentArea.innerHTML="<h2>Bonjour "+escapeText(user.user_metadata.full_name||user.email)+" !</h2><p>Bienvenue dans votre espace personnel.</p><div class='hero'><h2>Votre espace est prêt</h2><p>Choisissez une rubrique pour explorer la plateforme.</p></div>";
+currentUser=user;
+document.getElementById("authPanel").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+document.getElementById("logoutButton").classList.remove("hidden");
+renderCategory("Accueil");
 }
-function escapeText(value){
-const el=document.createElement("span");el.textContent=value;return el.innerHTML;
+
+function makeCard(item){
+const favorites=getFavorites();
+const saved=favorites.includes(item.id);
+return `
+<div class="movie">
+<div class="poster">
+<img src="${item.image}" alt="${item.title}" loading="lazy">
+</div>
+<div class="movie-info">
+<h3>${item.title}</h3>
+<p>${item.description}</p>
+<button class="favorite ${saved?"saved":""}" onclick="toggleFavorite(${item.id})">
+${saved?"★ Retirer des favoris":"☆ Ajouter aux favoris"}
+</button>
+</div>
+</div>`;
 }
+
+function renderCards(items){
+if(items.length===0){
+return "<p class='small'>Aucun contenu dans cette rubrique pour le moment.</p>";
+}
+return "<div class='grid'>"+items.map(makeCard).join("")+"</div>";
+}
+
+function renderCategory(category){
+currentCategory=category;
+const area=document.getElementById("contentArea");
+
+if(category==="Profil"){
+const name=currentUser?.user_metadata?.full_name||currentUser?.email||"Membre";
+area.innerHTML=`
+<h2 class="section-title">Mon profil</h2>
+<div class="hero">
+<h2>Mon espace personnel</h2>
+<p>Nom : ${escapeText(name)}</p>
+<p class="small">Adresse e-mail : ${escapeText(currentUser?.email||"")}</p>
+<p>Votre compte est connecté.</p>
+</div>`;
+return;
+}
+
+if(category==="Favoris"){
+const favorites=getFavorites();
+const items=contents.filter(item=>favorites.includes(item.id));
+area.innerHTML="<h2 class='section-title'>⭐ Mes favoris</h2>"+renderCards(items);
+return;
+}
+
+if(category==="Accueil"){
+area.innerHTML=`
+<h2 class="section-title">À découvrir</h2>
+${renderCards(contents)}
+<p class="small">De nouveaux contenus seront ajoutés prochainement.</p>`;
+return;
+}
+
+const items=contents.filter(item=>item.category===category);
+const icons={"Films":"🎬","Séries":"📺","Documentaires":"🌍"};
+area.innerHTML=`
+<h2 class="section-title">${icons[category]||""} ${category}</h2>
+${renderCards(items)}`;
+}
+
 function showCategory(category,button){
 document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
 button.classList.add("active");
-if(category==="Profil"){
-contentArea.innerHTML="<h2>Mon profil</h2><div class='hero'><p>Votre compte est connecté.</p></div>";return;
+renderCategory(category);
 }
-if(category==="Accueil"){
-contentArea.innerHTML="<h2 class='section'>Explorer les catégories</h2><div class='grid'><div class='movie'><div class='poster'>🎬</div><p>Films</p></div><div class='movie'><div class='poster'>📺</div><p>Séries</p></div><div class='movie'><div class='poster'>🌍</div><p>Documentaires</p></div></div>";return;
+
+function toggleFavorite(id){
+let favorites=getFavorites();
+if(favorites.includes(id)){
+favorites=favorites.filter(item=>item!==id);
+}else{
+favorites.push(id);
 }
-const icons={"Films":"🎬","Séries":"📺","Documentaires":"🌍","Favoris":"⭐"};
-contentArea.innerHTML="<h2 class='section'>"+category+"</h2><div class='hero'><h2>"+icons[category]+"</h2><p>Cette rubrique accueillera bientôt vos contenus.</p><p class='small'>Aucune vidéo n'a encore été ajoutée.</p></div>";
+saveFavorites(favorites);
+renderCategory(currentCategory);
 }
+
+function escapeText(value){
+const el=document.createElement("span");
+el.textContent=value;
+return el.innerHTML;
+}
+
 async function logout(){
 await client.auth.signOut();
-dashboard.classList.add("hidden");logoutButton.classList.add("hidden");authPanel.classList.remove("hidden");showLogin();
+currentUser=null;
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("logoutButton").classList.add("hidden");
+document.getElementById("authPanel").classList.remove("hidden");
+showLogin();
 }
-client.auth.getSession().then(({data})=>{if(data.session)openDashboard(data.session.user)});
+
+client.auth.getSession().then(({data})=>{
+if(data.session)openDashboard(data.session.user);
+});
 </script>
 </body>
 </html>
