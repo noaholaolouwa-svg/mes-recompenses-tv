@@ -5,69 +5,128 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mes Récompenses TV</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#071326;color:white}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:#0c1c35}
-.logo{font-size:21px;font-weight:bold;color:#f4c45e}
-nav a{color:white;text-decoration:none;margin-left:15px}
-main{max-width:950px;margin:45px auto;padding:20px}
-.hero{text-align:center;padding:45px 15px}
-.hero h1{font-size:36px;color:#f4c45e}
-.hero p{font-size:17px;line-height:1.7;color:#d4dbea}
-.card{background:#102440;padding:28px;border-radius:16px;max-width:480px;margin:25px auto;box-shadow:0 8px 25px #0005}
-h2{text-align:center;color:#f4c45e}
-input{width:100%;padding:14px;margin:9px 0;border:1px solid #52647d;border-radius:8px;background:#f8fafc;font-size:15px}
-button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:8px;background:#e9b84f;color:#142238;font-weight:bold;font-size:16px;cursor:pointer}
-.switch{text-align:center;margin-top:18px;color:#d4dbea}
-.switch a{color:#f4c45e;cursor:pointer}
+body{font-family:Arial,sans-serif;background:#10172a;color:white;text-align:center;padding:25px}
+.container{max-width:420px;margin:35px auto;background:#1d2942;padding:25px;border-radius:15px}
+h1{color:#f5c542}
+input{width:90%;padding:13px;margin:8px 0;border:0;border-radius:7px;box-sizing:border-box}
+button{padding:13px 20px;margin:10px 4px;border:0;border-radius:7px;background:#f5c542;color:#10172a;font-weight:bold;cursor:pointer}
+#message{margin-top:15px;line-height:1.5}
 .hidden{display:none}
-.notice{text-align:center;color:#f4c45e;line-height:1.5}
-footer{text-align:center;padding:25px;color:#aab8cb}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">▶ MES RÉCOMPENSES TV</div>
-<nav><a href="#accueil">Accueil</a><a href="#compte">Mon compte</a></nav>
-</header>
-<main>
-<section class="hero" id="accueil">
+<div class="container">
 <h1>Bienvenue sur Mes Récompenses TV</h1>
-<p>Découvrez notre plateforme, explorez nos contenus et retrouvez votre espace personnel.</p>
-<button onclick="document.getElementById('compte').scrollIntoView()">Découvrir la plateforme</button>
-</section>
-<section class="card" id="compte">
-<div id="inscription">
+<p>Découvrez notre plateforme et retrouvez votre espace personnel.</p>
+
+<div id="signup">
 <h2>Créer un compte</h2>
-<form onsubmit="event.preventDefault();document.getElementById('message').textContent='Démonstration uniquement : aucun compte n’a été créé. Le système d’inscription doit encore être connecté.'">
-<input type="text" placeholder="Nom complet" required>
-<input type="text" placeholder="Nom d'utilisateur" required>
-<input type="email" placeholder="Adresse e-mail" required>
-<input type="password" placeholder="Mot de passe (8 caractères minimum)" minlength="8" required>
-<button type="submit">Créer mon compte</button>
-</form>
-<p class="switch">Déjà inscrit ? <a onclick="afficher('connexion')">Se connecter</a></p>
+<input id="fullname" placeholder="Nom complet">
+<input id="username" placeholder="Nom d'utilisateur">
+<input id="email" type="email" placeholder="Adresse e-mail">
+<input id="password" type="password" placeholder="Mot de passe (8 caractères minimum)">
+<button onclick="register()">Créer mon compte</button>
+<p>Déjà inscrit ? <a href="#" onclick="showLogin()" style="color:#f5c542">Se connecter</a></p>
 </div>
-<div id="connexion" class="hidden">
-<h2>Connexion</h2>
-<form onsubmit="event.preventDefault();document.getElementById('message').textContent='La connexion sera disponible après installation du système de comptes.'">
-<input type="email" placeholder="Adresse e-mail" required>
-<input type="password" placeholder="Mot de passe" required>
-<button type="submit">Se connecter</button>
-</form>
-<p class="switch">Pas encore de compte ? <a onclick="afficher('inscription')">Créer un compte</a></p>
+
+<div id="login" class="hidden">
+<h2>Se connecter</h2>
+<input id="loginEmail" type="email" placeholder="Adresse e-mail">
+<input id="loginPassword" type="password" placeholder="Mot de passe">
+<button onclick="connect()">Se connecter</button>
+<p><a href="#" onclick="showSignup()" style="color:#f5c542">Créer un compte</a></p>
 </div>
-<p class="notice" id="message"></p>
-</section>
-</main>
-<footer>© 2026 Mes Récompenses TV — Tous droits réservés.</footer>
+
+<div id="account" class="hidden">
+<h2>Mon espace personnel</h2>
+<p id="welcome"></p>
+<button onclick="logout()">Se déconnecter</button>
+</div>
+
+<p id="message"></p>
+</div>
+
 <script>
-function afficher(page){
-document.getElementById('inscription').classList.toggle('hidden',page!=='inscription');
-document.getElementById('connexion').classList.toggle('hidden',page!=='connexion');
-document.getElementById('message').textContent='';
+const SUPABASE_URL = "https://kaynfzxjlxtdyhborusc.supabase.co";
+const SUPABASE_KEY = "sb_publishable_wvRd9KKfunJUmCnLDHmZBQ_-ylTLTuu";
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+function showLogin(){
+document.getElementById("signup").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+document.getElementById("message").textContent="";
 }
+
+function showSignup(){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("signup").classList.remove("hidden");
+document.getElementById("message").textContent="";
+}
+
+async function register(){
+const fullname=document.getElementById("fullname").value.trim();
+const username=document.getElementById("username").value.trim();
+const email=document.getElementById("email").value.trim();
+const password=document.getElementById("password").value;
+const message=document.getElementById("message");
+
+if(!fullname||!username||!email||!password){
+message.textContent="Veuillez remplir tous les champs.";
+return;
+}
+if(password.length<8){
+message.textContent="Le mot de passe doit contenir au moins 8 caractères.";
+return;
+}
+
+message.textContent="Création de votre compte...";
+const {data,error}=await client.auth.signUp({
+email,
+password,
+options:{data:{full_name:fullname,username:username}}
+});
+
+if(error){
+message.textContent="Erreur : "+error.message;
+return;
+}
+message.textContent="Inscription envoyée ! Vérifiez votre boîte e-mail pour confirmer votre adresse avant de vous connecter.";
+}
+
+async function connect(){
+const email=document.getElementById("loginEmail").value.trim();
+const password=document.getElementById("loginPassword").value;
+const message=document.getElementById("message");
+message.textContent="Connexion en cours...";
+
+const {data,error}=await client.auth.signInWithPassword({email,password});
+if(error){
+message.textContent="Erreur : "+error.message;
+return;
+}
+showAccount(data.user);
+}
+
+function showAccount(user){
+document.getElementById("signup").classList.add("hidden");
+document.getElementById("login").classList.add("hidden");
+document.getElementById("account").classList.remove("hidden");
+document.getElementById("welcome").textContent="Bienvenue "+(user.user_metadata.full_name||user.email);
+document.getElementById("message").textContent="Vous êtes connecté.";
+}
+
+async function logout(){
+await client.auth.signOut();
+document.getElementById("account").classList.add("hidden");
+showLogin();
+document.getElementById("message").textContent="Vous êtes déconnecté.";
+}
+
+client.auth.getSession().then(({data})=>{
+if(data.session) showAccount(data.session.user);
+});
 </script>
 </body>
 </html>
