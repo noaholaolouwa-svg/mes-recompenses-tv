@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mes Récompenses TV</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#071326;color:white}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;background:#0c1c35}
+.logo{font-size:21px;font-weight:bold;color:#f4c45e}
+nav a{color:white;text-decoration:none;margin-left:15px}
+main{max-width:950px;margin:45px auto;padding:20px}
+.hero{text-align:center;padding:45px 15px}
+.hero h1{font-size:36px;color:#f4c45e}
+.hero p{font-size:17px;line-height:1.7;color:#d4dbea}
+.card{background:#102440;padding:28px;border-radius:16px;max-width:480px;margin:25px auto;box-shadow:0 8px 25px #0005}
+h2{text-align:center;color:#f4c45e}
+input{width:100%;padding:14px;margin:9px 0;border:1px solid #52647d;border-radius:8px;background:#f8fafc;font-size:15px}
+button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:8px;background:#e9b84f;color:#142238;font-weight:bold;font-size:16px;cursor:pointer}
+.switch{text-align:center;margin-top:18px;color:#d4dbea}
+.switch a{color:#f4c45e;cursor:pointer}
+.hidden{display:none}
+.notice{text-align:center;color:#f4c45e;line-height:1.5}
+footer{text-align:center;padding:25px;color:#aab8cb}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">▶ MES RÉCOMPENSES TV</div>
+<nav><a href="#accueil">Accueil</a><a href="#compte">Mon compte</a></nav>
+</header>
+<main>
+<section class="hero" id="accueil">
+<h1>Bienvenue sur Mes Récompenses TV</h1>
+<p>Découvrez notre plateforme, explorez nos contenus et retrouvez votre espace personnel.</p>
+<button onclick="document.getElementById('compte').scrollIntoView()">Découvrir la plateforme</button>
+</section>
+<section class="card" id="compte">
+<div id="inscription">
+<h2>Créer un compte</h2>
+<form onsubmit="event.preventDefault();document.getElementById('message').textContent='Démonstration uniquement : aucun compte n’a été créé. Le système d’inscription doit encore être connecté.'">
+<input type="text" placeholder="Nom complet" required>
+<input type="text" placeholder="Nom d'utilisateur" required>
+<input type="email" placeholder="Adresse e-mail" required>
+<input type="password" placeholder="Mot de passe (8 caractères minimum)" minlength="8" required>
+<button type="submit">Créer mon compte</button>
+</form>
+<p class="switch">Déjà inscrit ? <a onclick="afficher('connexion')">Se connecter</a></p>
+</div>
+<div id="connexion" class="hidden">
+<h2>Connexion</h2>
+<form onsubmit="event.preventDefault();document.getElementById('message').textContent='La connexion sera disponible après installation du système de comptes.'">
+<input type="email" placeholder="Adresse e-mail" required>
+<input type="password" placeholder="Mot de passe" required>
+<button type="submit">Se connecter</button>
+</form>
+<p class="switch">Pas encore de compte ? <a onclick="afficher('inscription')">Créer un compte</a></p>
+</div>
+<p class="notice" id="message"></p>
+</section>
+</main>
+<footer>© 2026 Mes Récompenses TV — Tous droits réservés.</footer>
+<script>
+function afficher(page){
+document.getElementById('inscription').classList.toggle('hidden',page!=='inscription');
+document.getElementById('connexion').classList.toggle('hidden',page!=='connexion');
+document.getElementById('message').textContent='';
+}
+</script>
+</body>
+</html>
